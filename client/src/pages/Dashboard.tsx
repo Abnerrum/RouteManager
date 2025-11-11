@@ -96,23 +96,21 @@ export default function Dashboard() {
               {pendingRoutes.length === 0 ? (
                 <p className="text-gray-500 text-sm">Nenhuma rota pendente</p>
               ) : (
-                pendingRoutes.slice(0, 3).map((route) => (
-                  <Link key={route.id} href={`/routes/${route.id}`}>
-                    <a className="block p-3 border rounded-lg hover:bg-gray-50 transition">
+                <>
+                  {pendingRoutes.slice(0, 3).map((route) => (
+                    <Link key={route.id} href={`/routes/${route.id}`} className="block p-3 border rounded-lg hover:bg-gray-50 transition">
                       <div className="font-medium text-sm text-gray-900">{route.title}</div>
                       <div className="text-xs text-gray-500 mt-1">{route.originAddress}</div>
                       <Badge className={`mt-2 ${PRIORITY_COLORS[route.priority]}`}>
                         {route.priority}
                       </Badge>
-                    </a>
-                  </Link>
-                ))
+                    </Link>
+                  ))}
+                </>
               )}
               {pendingRoutes.length > 3 && (
-                <Link href="/routes">
-                  <a className="text-blue-600 text-sm font-medium hover:underline">
-                    Ver todas ({pendingRoutes.length})
-                  </a>
+                <Link href="/routes" className="text-blue-600 text-sm font-medium hover:underline block">
+                  Ver todas ({pendingRoutes.length})
                 </Link>
               )}
             </CardContent>
@@ -130,23 +128,21 @@ export default function Dashboard() {
               {inProgressRoutes.length === 0 ? (
                 <p className="text-gray-500 text-sm">Nenhuma rota em andamento</p>
               ) : (
-                inProgressRoutes.slice(0, 3).map((route) => (
-                  <Link key={route.id} href={`/routes/${route.id}`}>
-                    <a className="block p-3 border rounded-lg hover:bg-gray-50 transition">
+                <>
+                  {inProgressRoutes.slice(0, 3).map((route) => (
+                    <Link key={route.id} href={`/routes/${route.id}`} className="block p-3 border rounded-lg hover:bg-gray-50 transition">
                       <div className="font-medium text-sm text-gray-900">{route.title}</div>
                       <div className="text-xs text-gray-500 mt-1">{route.distance} km</div>
                       <Badge className={`mt-2 ${STATUS_COLORS[route.status]}`}>
                         Em andamento
                       </Badge>
-                    </a>
-                  </Link>
-                ))
+                    </Link>
+                  ))}
+                </>
               )}
               {inProgressRoutes.length > 3 && (
-                <Link href="/routes">
-                  <a className="text-blue-600 text-sm font-medium hover:underline">
-                    Ver todas ({inProgressRoutes.length})
-                  </a>
+                <Link href="/routes" className="text-blue-600 text-sm font-medium hover:underline block">
+                  Ver todas ({inProgressRoutes.length})
                 </Link>
               )}
             </CardContent>
@@ -164,23 +160,21 @@ export default function Dashboard() {
               {completedRoutes.length === 0 ? (
                 <p className="text-gray-500 text-sm">Nenhuma rota concluída</p>
               ) : (
-                completedRoutes.slice(0, 3).map((route) => (
-                  <Link key={route.id} href={`/routes/${route.id}`}>
-                    <a className="block p-3 border rounded-lg hover:bg-gray-50 transition">
+                <>
+                  {completedRoutes.slice(0, 3).map((route) => (
+                    <Link key={route.id} href={`/routes/${route.id}`} className="block p-3 border rounded-lg hover:bg-gray-50 transition">
                       <div className="font-medium text-sm text-gray-900">{route.title}</div>
                       <div className="text-xs text-gray-500 mt-1">{route.distance} km</div>
                       <Badge className={`mt-2 ${STATUS_COLORS[route.status]}`}>
                         Concluída
                       </Badge>
-                    </a>
-                  </Link>
-                ))
+                    </Link>
+                  ))}
+                </>
               )}
               {completedRoutes.length > 3 && (
-                <Link href="/routes">
-                  <a className="text-blue-600 text-sm font-medium hover:underline">
-                    Ver todas ({completedRoutes.length})
-                  </a>
+                <Link href="/routes" className="text-blue-600 text-sm font-medium hover:underline block">
+                  Ver todas ({completedRoutes.length})
                 </Link>
               )}
             </CardContent>
@@ -190,25 +184,19 @@ export default function Dashboard() {
         {/* Action Buttons */}
         <div className="mt-8 flex gap-4">
           <Link href="/routes/create">
-            <a>
-              <Button className="bg-blue-600 hover:bg-blue-700">
-                + Nova Rota
-              </Button>
-            </a>
+            <Button className="bg-blue-600 hover:bg-blue-700">
+              + Nova Rota
+            </Button>
           </Link>
           <Link href="/technicians">
-            <a>
-              <Button variant="outline">
-                Gerenciar Técnicos
-              </Button>
-            </a>
+            <Button variant="outline">
+              Gerenciar Técnicos
+            </Button>
           </Link>
           <Link href="/service-orders">
-            <a>
-              <Button variant="outline">
-                Ordens de Serviço
-              </Button>
-            </a>
+            <Button variant="outline">
+              Ordens de Serviço
+            </Button>
           </Link>
         </div>
       </div>
